@@ -1,0 +1,138 @@
+##Launching Interactive Mode
+python3 -q
+
+
+##To leave Interactive mode
+>>> exit()
+
+
+##Run small snippets directly:
+python3 -c "print(2 + 2)"
+
+
+##Hex, Binary, and ASCII
+
+>>> int('ff', 16)      # hex → decimal
+255
+>>> hex(255)           # decimal → hex
+'0xff'
+>>> bin(42)            # decimal → binary
+'0b101010'
+>>> chr(65)            # ASCII code → character
+'A'
+>>> ord('A')           # character → ASCII code
+65
+
+
+##Using hashlib
+
+>>> import hashlib
+>>> hashlib.md5(b"admin").hexdigest()
+'21232f297a57a5a743894a0e4a801fc3'
+>>> hashlib.sha256(b"password").hexdigest()
+'5e884898da28047151d0e56f8dc6292773603d0d6aabbdd62a11ef721d1542d8'
+
+
+##Base64 Encoding
+
+>>> import base64
+>>> base64.b64encode(b"hello")
+b'aGVsbG8='
+>>> base64.b64decode(b'aGVsbG8=')
+b'hello'
+
+
+##One-liners
+
+python3 -c "import hashlib; print(hashlib.sha1(b'cyber').hexdigest())"
+python3 -c "import base64; print(base64.b64encode(b'secret').decode())"
+
+
+##Secure Random Values
+
+>>> import secrets
+>>> secrets.token_hex(8)
+'7e9d3c5a2f9e4a20'
+>>> ''.join(secrets.choice('abcdef0123456789') for _ in range(12))
+'e3b4a9d0c2f1'
+
+
+##One-liner Password Generator
+
+python3 -c "import secrets,string; print(''.join(secrets.choice(string.ascii_letters+string.digits) for _ in range(12)))"
+
+
+##Time and Date Tricks
+
+>>> import time, datetime
+>>> time.time()  # current Unix timestamp
+1728745600.23
+>>> datetime.datetime.now()
+datetime.datetime(2025, 10, 12, 14, 45, 2)
+>>> datetime.datetime.fromtimestamp(1700000000)
+datetime.datetime(2023, 11, 14, 22, 13, 20)
+
+
+##Strings and Bytes
+
+>>> s = "Cyber"
+>>> s.encode()
+b'Cyber'
+>>> b"Cyber".hex()
+'4379626572'
+>>> bytes.fromhex('4379626572')
+b'Cyber'
+
+
+##XOR Trick (CTF Style)
+
+>>> msg = b'flag'
+>>> key = 0x42
+>>> bytes([b ^ key for b in msg])
+b'&.7'  ##Some reason gave me (b'$.#%')
+
+
+##IP and Hostname Tools
+
+>>> import socket
+>>> socket.gethostbyname('example.com')
+'93.184.216.34' ##Some reason gave me ('23.192.228.80')
+
+
+##IP Address Math
+
+>>> import ipaddress
+>>> net = ipaddress.ip_network('192.168.1.0/24')
+>>> list(net.hosts())[:3]
+[IPv4Address('192.168.1.1'), IPv4Address('192.168.1.2'), IPv4Address('192.168.1.3')]
+
+
+##System Info
+
+>>> import platform
+>>> platform.uname()
+uname_result(system='Linux', node='labvm', release='6.1.0', version='#1 SMP', machine='x86_64')
+##Gave me this (uname_result(system='Linux', node='codespaces-26dcb7', release='6.8.0-1030-azure', version='#35~22.04.1-Ubuntu SMP Mon May 26 18:08:30 UTC 2025', machine='x86_64'))
+
+
+##You can mix Bash loops and Python one-liners for automation.
+
+for word in admin test guest; do
+  python3 -c "import hashlib; print('$word ->', hashlib.md5(b'$word').hexdigest())"
+done
+
+##Challenge Zone
+
+echo 666c61675f69735f68657265 | xxd -r -p
+
+echo -n "CTF2025" | sha1sum
+
+python3 -c "import random, string; \
+chars = string.ascii_letters + string.digits + string.punctuation; \
+password = [random.choice(string.punctuation)] + \
+[random.choice(chars) for _ in range(11)]; \
+random.shuffle(password); print(''.join(password))"
+
+(Unknown)
+
+date -Iseconds
